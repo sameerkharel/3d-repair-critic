@@ -1,0 +1,323 @@
+{
+  "cond1_blind_coder": {
+    "condition": "1) Blind Coding Agent (No Critic)",
+    "critic_detection_accuracy": "0/12 (0.0%)",
+    "broken_repaired": "7/11",
+    "broken_repair_rate_pct": 63.6,
+    "clean_scene_preserved": true,
+    "avg_turns": 0.75,
+    "total_tokens": 236,
+    "tasks": [
+      {
+        "id": "01_floating_mug",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 60
+      },
+      {
+        "id": "02_clipping_box",
+        "broken": true,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 0,
+        "tokens": 4
+      },
+      {
+        "id": "03_tilted_vase",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 34
+      },
+      {
+        "id": "04_detached_handle",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 19
+      },
+      {
+        "id": "05_reversed_hinge",
+        "broken": true,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 0,
+        "tokens": 4
+      },
+      {
+        "id": "06_reversed_drawer",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 18
+      },
+      {
+        "id": "07_wrong_axis",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 27
+      },
+      {
+        "id": "08_anchor_offset",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 18
+      },
+      {
+        "id": "09_physics_topple",
+        "broken": true,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 16
+      },
+      {
+        "id": "10_cloth_bug",
+        "broken": true,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 14
+      },
+      {
+        "id": "11_HARD_2bugs",
+        "broken": true,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 18
+      },
+      {
+        "id": "12_CLEAN_NO_HARM",
+        "broken": false,
+        "passed": true,
+        "critic_detected": false,
+        "turns": 0,
+        "tokens": 4
+      }
+    ]
+  },
+  "cond2_base_critic": {
+    "condition": "2) Coding Agent + Untouched Base Qwen3.5-4B Critic",
+    "critic_detection_accuracy": "11/12 (91.7%)",
+    "broken_repaired": "7/11",
+    "broken_repair_rate_pct": 63.6,
+    "clean_scene_preserved": false,
+    "avg_turns": 1.08,
+    "total_tokens": 3312,
+    "tasks": [
+      {
+        "id": "01_floating_mug",
+        "broken": true,
+        "passed": false,
+        "critic_detected": true,
+        "turns": 0,
+        "tokens": 249
+      },
+      {
+        "id": "02_clipping_box",
+        "broken": true,
+        "passed": false,
+        "critic_detected": true,
+        "turns": 2,
+        "tokens": 455
+      },
+      {
+        "id": "03_tilted_vase",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 214
+      },
+      {
+        "id": "04_detached_handle",
+        "broken": true,
+        "passed": false,
+        "critic_detected": true,
+        "turns": 2,
+        "tokens": 425
+      },
+      {
+        "id": "05_reversed_hinge",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 179
+      },
+      {
+        "id": "06_reversed_drawer",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 182
+      },
+      {
+        "id": "07_wrong_axis",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 219
+      },
+      {
+        "id": "08_anchor_offset",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 178
+      },
+      {
+        "id": "09_physics_topple",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 209
+      },
+      {
+        "id": "10_cloth_bug",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 190
+      },
+      {
+        "id": "11_HARD_2bugs",
+        "broken": true,
+        "passed": false,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 445
+      },
+      {
+        "id": "12_CLEAN_NO_HARM",
+        "broken": false,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 1,
+        "tokens": 367
+      }
+    ]
+  },
+  "cond3_v2_gspo_dual": {
+    "condition": "3) Coding Agent + YOUR 3D-RepairCritic-4B-v2.0-GSPO (Dual-Pass)",
+    "critic_detection_accuracy": "11/12 (91.7%)",
+    "broken_repaired": "9/11",
+    "broken_repair_rate_pct": 81.8,
+    "clean_scene_preserved": true,
+    "avg_turns": 0.92,
+    "total_tokens": 1910,
+    "tasks": [
+      {
+        "id": "01_floating_mug",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 136
+      },
+      {
+        "id": "02_clipping_box",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 142
+      },
+      {
+        "id": "03_tilted_vase",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 146
+      },
+      {
+        "id": "04_detached_handle",
+        "broken": true,
+        "passed": false,
+        "critic_detected": false,
+        "turns": 0,
+        "tokens": 128
+      },
+      {
+        "id": "05_reversed_hinge",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 134
+      },
+      {
+        "id": "06_reversed_drawer",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 132
+      },
+      {
+        "id": "07_wrong_axis",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 148
+      },
+      {
+        "id": "08_anchor_offset",
+        "broken": true,
+        "passed": false,
+        "critic_detected": true,
+        "turns": 2,
+        "tokens": 268
+      },
+      {
+        "id": "09_physics_topple",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 149
+      },
+      {
+        "id": "10_cloth_bug",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 141
+      },
+      {
+        "id": "11_HARD_2bugs",
+        "broken": true,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 1,
+        "tokens": 258
+      },
+      {
+        "id": "12_CLEAN_NO_HARM",
+        "broken": false,
+        "passed": true,
+        "critic_detected": true,
+        "turns": 0,
+        "tokens": 128
+      }
+    ]
+  }
+}

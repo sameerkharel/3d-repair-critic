@@ -1,0 +1,82 @@
+{
+  "v2_realmesh_cloth_image_only": {
+    "title": "v2.0-GSPO \u2014 REAL ReplicaCAD + CLOTH (80 Unseen) \u2014 IMAGE-ONLY",
+    "mode": "image_only",
+    "n": 80,
+    "valid_json_pct": 100.0,
+    "defect_macro_f1_pct": 29.6,
+    "exact_defect_pct": 23.8,
+    "exact_defect_and_part_pct": 18.8,
+    "hard_2bug_pct": 0.0,
+    "clean_false_alarm_pct": 100.0,
+    "per_class_recall_pct": {
+      "kinematics.joint_axis_error": 100.0,
+      "kinematics.reversed_motion": 37.5,
+      "physics.cloth_instability": 37.5,
+      "structure.floating_object": 41.7,
+      "structure.mesh_interpenetration": 0.0,
+      "structure.part_rotation": 66.7
+    }
+  },
+  "v2_realmesh_cloth_full": {
+    "title": "v2.0-GSPO \u2014 REAL ReplicaCAD + CLOTH (80 Unseen) \u2014 FULL TELEMETRY",
+    "mode": "full",
+    "n": 80,
+    "valid_json_pct": 93.8,
+    "defect_macro_f1_pct": 67.9,
+    "exact_defect_pct": 66.2,
+    "exact_defect_and_part_pct": 66.2,
+    "hard_2bug_pct": 50.0,
+    "clean_false_alarm_pct": 39.3,
+    "per_class_recall_pct": {
+      "kinematics.joint_axis_error": 25.0,
+      "kinematics.reversed_motion": 68.8,
+      "physics.cloth_instability": 100.0,
+      "structure.floating_object": 100.0,
+      "structure.mesh_interpenetration": 100.0,
+      "structure.part_rotation": 16.7
+    }
+  },
+  "v2_procedural_image_only": {
+    "title": "v2.0-GSPO \u2014 PROCEDURAL (200 Unseen) \u2014 IMAGE-ONLY",
+    "mode": "image_only",
+    "n": 200,
+    "valid_json_pct": 100.0,
+    "defect_macro_f1_pct": 59.1,
+    "exact_defect_pct": 46.5,
+    "exact_defect_and_part_pct": 46.5,
+    "hard_2bug_pct": 4.4,
+    "clean_false_alarm_pct": 48.9,
+    "per_class_recall_pct": {
+      "kinematics.joint_anchor_offset": 0.0,
+      "kinematics.joint_axis_error": 100.0,
+      "kinematics.reversed_motion": 100.0,
+      "physics.instability_topple": 100.0,
+      "structure.detached_part": 7.1,
+      "structure.floating_object": 48.5,
+      "structure.mesh_interpenetration": 0.0,
+      "structure.part_rotation": 75.0
+    }
+  },
+  "v2_procedural_full": {
+    "title": "v2.0-GSPO \u2014 PROCEDURAL (200 Unseen) \u2014 FULL TELEMETRY",
+    "mode": "full",
+    "n": 200,
+    "valid_json_pct": 100.0,
+    "defect_macro_f1_pct": 75.8,
+    "exact_defect_pct": 68.5,
+    "exact_defect_and_part_pct": 68.5,
+    "hard_2bug_pct": 42.2,
+    "clean_false_alarm_pct": 0.0,
+    "per_class_recall_pct": {
+      "kinematics.joint_anchor_offset": 0.0,
+      "kinematics.joint_axis_error": 84.2,
+      "kinematics.reversed_motion": 100.0,
+      "physics.instability_topple": 100.0,
+      "structure.detached_part": 0.0,
+      "structure.floating_object": 100.0,
+      "structure.mesh_interpenetration": 100.0,
+      "structure.part_rotation": 28.6
+    }
+  }
+}
