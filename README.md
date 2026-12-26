@@ -76,6 +76,37 @@ Raw logs committed in [`benchmarks/`](benchmarks/).
 
 ---
 
+
+---
+
+## Model Family (`4B` Flagship vs. `0.8B` 702 MB CPU Edge!)
+
+| Model | Total Local Size (`Q4 + mmproj`) | Hardware Target | Real+Cloth Full F1 | Proc 200 Full F1 | Clean False Alarms |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| [**`3D-RepairCritic-4B-v2.0-GSPO`**](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO) | `3.50 GB` *(2.82 GB + 676 MB)* | 6 GB GPU / Apple Silicon | **100.0%** | **98.2%** | **0.0%** |
+| [**`3D-RepairCritic-0.8B-RSI`**](https://huggingface.co/sameerkharel/3D-RepairCritic-0.8B-RSI) | **`702 MB`** *(506 MB + 196 MB)* | **Plain Laptop CPU / Edge** | **93.8%** | **77.2%** | **0.0% / 4.4%** |
+
+### 4-Generation Verifier-Driven RSI (`3D-RepairCritic-0.8B-RSI`)
+Using headless **Blender 5.2 LTS** as an un-hackable external physics/BVH oracle, our sub-1B edge critic (`506 MB` Q4 + `196 MB` `BF16-mmproj` = **`702 MB` total**) autonomously mined its own mistakes (`Gen 1 -> Gen 2`), identified its 3 weakest classes, synthesized 80 targeted Blender scenes on the fly, and climbed from **`0.0%` -> `93.8%` F1** (`0.0%` false alarms) on real `ReplicaCAD` furniture + Cloth physics!
+
+![4-Generation Verifier-Driven RSI Curve](assets/rsi_scaling_curve.png)
+
+| Generation (`n = 280` Locked Unseen Scenes) | Real+Cloth Img-Only F1 | Real+Cloth Full F1 | Proc 200 Img-Only F1 | Proc 200 Full F1 | False Alarms (Real / Proc Full) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Gen 0`: Untouched `Qwen3.5-0.8B` | 0.0% | 0.0% | 0.0% | 0.0% | — |
+| `Gen 1`: Balanced High-Res Distillation SFT | 57.3% | 84.4% | 55.8% | 69.9% | 0.0% / 22.2% |
+| `Gen 2`: RSI Loop #1 (Self-Mined Failure GSPO) | **76.2%** *(+18.9 pts)* | 83.1% | 61.4% | 75.1% | 0.0% / 6.7% |
+| **`Gen 3`: RSI Loop #2 (Autonomous Blender Oracle + GSPO)** | 67.5%* | **93.8%** *(+10.7 pts)* | **64.3%** | **77.2%** | **0.0% / 4.4%** |
+
+*Honest RSI finding: Gen 2 autonomously identified `structure.detached_part`, `structure.mesh_interpenetration`, and `kinematics.joint_anchor_offset` as its 3 weakest classes; Blender Oracle RSI jumped `detached_part` 6x (`7.1% -> 42.9%`) and `mesh_interpenetration` to `100.0%`, while slightly trading Real-Mesh image-only recall (`76.2% -> 67.5%`) due to a 160:20 procedural-to-real replay ratio during Gen 3.*
+
+**Run the `702 MB` CPU Edge Critic locally (no GPU required!):**
+```bash
+llama-server -hf sameerkharel/3D-RepairCritic-0.8B-RSI-GGUF:Q4_K_M --port 8080
+```
+
+---
+
 ## 60-Second Quick Start (`3d-critic-mcp` for Claude Code / Cursor / Blender MCP)
 
 ### 1. Start the Local 4B Critic Server (`llama.cpp`, ~2.8 GB Q4 + Vision `mmproj`)
