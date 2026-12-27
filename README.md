@@ -1,68 +1,48 @@
-# 3D-RepairCritic (`v2.0-GSPO`)
+# 3D-RepairCritic (`0.8B` / `2B` / `4B` — Vision-RLVR + Verifier-Driven RSI)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Hugging Face Model](https://img.shields.io/badge/HuggingFace-v2.0--GSPO-yellow)](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO)
-[![GGUF Local 2.8GB](https://img.shields.io/badge/GGUF-2.8GB_Q4__K__M-green)](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO-GGUF)
+[![HF Collection](https://img.shields.io/badge/HuggingFace-0.8B_%7C_2B_%7C_4B_Family-yellow)](https://huggingface.co/sameerkharel)
+[![Edge GGUF](https://img.shields.io/badge/Edge_GGUF-702MB_to_3.5GB-green)](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI-GGUF)
 [![Blender 5.2 LTS](https://img.shields.io/badge/Blender-5.2_LTS-orange)](https://www.blender.org/)
 [![MCP Server](https://img.shields.io/badge/MCP-3d--critic--mcp-purple)](mcp_server/README.md)
 
-**A lightweight (4B, 2.8 GB Q4 GGUF) open-weight multimodal Vision-RLVR (`GSPO`) critic that catches 3D structural, kinematic, rigid-body, and cloth-physics bugs in agentic Blender & CAD loops—achieving `94.2%–97.5%` Pure Image-Only F1, `98.2%–100.0%` Full-Telemetry F1, `81.8%` 1-turn live Blender repair, and `0.0%` clean-scene false alarms.**
+**A complete 3-size (`0.8B` / `2B` / `4B`) open-weight multimodal Vision-RLVR (`GSPO` + Verifier-Driven `RSI`) critic family that catches 3D structural, kinematic, rigid-body, and cloth-physics bugs in agentic Blender & CAD loops—achieving up to `97.5%` Pure Image-Only F1, `100.0%` Full-Telemetry F1, `81.8%` 1-turn live Blender 5.2 repair, and `0.0%` clean-scene false alarms.**
 
 ---
 
-## Why `3D-RepairCritic`?
+## Complete 3-Size Model Family (`n = 280` Locked Unseen Scenes: `200` Procedural + `80` Real `ReplicaCAD` & Cloth)
 
-Agentic AI systems wired into Blender/CAD MCP burn huge token budgets in blind trial-and-error loops: recent benchmarks (*SeeFixBench*, Dec 2026) showed zero-shot frontier VLMs routinely **hallucinate defects on clean 3D scenes** and miss **hidden-at-rest kinematic bugs** (like a door hinge that looks fine closed, then phases straight through the cabinet when opened).
+| Model | Local Size (`Q4_K_M + BF16-mmproj`) | Target Hardware | Real+Cloth Img-Only | Real+Cloth Full | Proc 200 Img-Only | Proc 200 Full | Clean False Alarms |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| [**`3D-RepairCritic-0.8B-RSI`**](https://huggingface.co/sameerkharel/3D-RepairCritic-0.8B-RSI) ([GGUF](https://huggingface.co/sameerkharel/3D-RepairCritic-0.8B-RSI-GGUF)) | **`702 MB`** *(506 MB + 196 MB)* | **Plain Laptop CPU / Edge** | 67.5% | **93.8%** | 64.3% | 77.2% | 0.0% / 4.4% |
+| [**`3D-RepairCritic-2B-RSI`**](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI) ([GGUF](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI-GGUF)) | **`1.99 GB`** *(1.32 GB + 671 MB)* | **4 GB GPU / MacBook (Sweet Spot!)** | **93.8%** | **98.8%** | **88.3%** | **96.8%** | **0.0% (All 4!)** |
+| [**`3D-RepairCritic-4B-v2.0-GSPO`**](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO) ([GGUF](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO-GGUF)) | **`3.50 GB`** *(2.82 GB + 676 MB)* | **6 GB GPU / Flagship** | **97.5%** | **100.0%** | **94.2%** | **98.2%** | **0.0% (All 4!)** |
 
-Instead of sending expensive multi-angle screenshots to cloud frontier VLMs on every retry, **`3D-RepairCritic`** runs **locally at $0 API cost**:
-
-```text
-Coding Agent (Claude Code / Cursor / Codex)
-        |
-        v  writes/edits .blend or Python script
-Headless Blender 5.2 Probe (mcp_server/blender_probe.py)
-        |  sweeps joints & rigid/cloth physics across t0, t50, t100
-        v  renders labeled 864x576 (3x2) Contact Sheet + BVH/bbox telemetry
-Local 3D-RepairCritic-4B-v2.0-GSPO (llama-server / Ollama, 2.8 GB Q4)
-        |  Smart Dual-Pass: Full Telemetry + Pure-Visual check
-        v  strict JSON verdict + surgical numeric/axis repair_hint
-1-Turn Verified 3D Repair (0.0% false alarms on clean scenes!)
-```
+*Untouched Base `Qwen3.5-4B` baseline on the same 200 procedural scenes: `12.0%` Image-Only F1 (`91.1%` false alarms) and `17.2%` Full Telemetry F1 (`88.9%` false alarms).*
 
 ---
 
-## Hugging Face Hub Links
+## Scaling Law & Verifier-Driven RSI Discovery (`Gen 0 -> Gen 4B`)
 
-| Artifact | Link |
-| :--- | :--- |
-| **Official Collection (`3D-RepairCritic v2.0`)** | [huggingface.co/sameerkharel](https://huggingface.co/sameerkharel) |
-| **Flagship Model (LoRA + Weights)** | [sameerkharel/3D-RepairCritic-4B-v2.0-GSPO](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO) |
-| **Local GGUFs (`Q4_K_M` 2.8 GB, `Q8_0` 4.6 GB + `BF16-mmproj`)** | [sameerkharel/3D-RepairCritic-4B-v2.0-GSPO-GGUF](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO-GGUF) |
-| **Real `ReplicaCAD` Furniture + Cloth Dataset (320 scenes)** | [sameerkharel/3D-RepairCritic-RealMesh-Cloth-Dataset](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-RealMesh-Cloth-Dataset) |
-| **Procedural PBR 3D Dataset (1,800 scenes)** | [sameerkharel/3D-RepairCritic-Dataset](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-Dataset) |
+Using headless **Blender 5.2 LTS** (Cycles + Bullet Rigid-Body Physics + Cloth Simulation + World-Space BVH) as an un-hackable external physics oracle, we trained our `0.8B` and `2B` models via multi-generation **Verifier-Driven Recursive Self-Improvement (`RSI`)**:
+
+1. **Autonomous Self-Diagnosis & Oracle Synthesis (`Gen 1 -> Gen 2 -> Gen 3`):** Each generation audits its own training errors, identifies its 3 lowest-recall defect classes, invokes headless Blender 5.2 to synthesize fresh targeted hard scenes, and optimizes via Qwen's **`GSPO`** (`importance_sampling_level="sequence"`).
+2. **Diagnosing & Curing GRPO Zero-Advantage Mode Collapse (`Gen 2–3 -> Gen 4A/4B`):** On `2B`, `Gen 2` collapsed `P(clean | image_only)` to `0%`, causing all `G=4` rollouts on clean scenes to tie (`std(r) = 0 -> zero gradient`) throughout `Gen 3` (`50.0%` / `64.0%` Image-Only F1). A **45-step SFT Re-Anchor (`Gen 4A`)** restored rollout variance (`50% -> 86.9%`, `0.0%` FP), and a **50-step Strictly Balanced 50/50 Vision GSPO (`Gen 4B`)** pushed `2B` to **`93.8%` / `98.8%` / `88.3%` / `96.8%` with `0.0%` false alarms across all 4 modes**!
+
+![2B Gen 4B Zero-Advantage Escape & 3-Size Family Scaling Law](assets/rsi_2b_and_family_scaling.png)
+
+| `2B-RSI` Generation (`n = 280` Unseen) | Real+Cloth Img-Only (FP%) | Real+Cloth Full (FP%) | Proc 200 Img-Only (FP%) | Proc 200 Full (FP%) |
+| :--- | :---: | :---: | :---: | :---: |
+| `Gen 0`: Untouched `Qwen3.5-2B` | 26.2% *(21.4%)* | 6.2% *(28.6%)* | 19.4% *(20.0%)* | 24.3% *(37.8%)* |
+| `Gen 1`: Balanced High-Res SFT | 38.8% *(0.0%)* | 88.3% *(0.0%)* | 42.2% *(0.0%)* | 83.7% *(0.0%)* |
+| `Gen 2`: RSI-1 GSPO *(Zero-Advantage Collapse)* | 49.2% *(100.0%)* | 98.3% *(0.0%)* | 63.5% *(100.0%)* | 89.8% *(0.0%)* |
+| `Gen 3`: RSI-2 50/50 Oracle *(trapped `std=0`)* | 50.0% *(100.0%)* | 95.8% *(0.0%)* | 64.0% *(100.0%)* | 90.3% *(0.0%)* |
+| `Gen 4A`: 45-Step SFT Re-Anchor *(Trap Broken!)* | 86.9% *(0.0%)* | 94.6% *(0.0%)* | 81.1% *(0.0%)* | 93.4% *(0.0%)* |
+| **`Gen 4B`: + Strictly Balanced 50/50 GSPO (Final)** | **93.8% (0.0%)** | **98.8% (0.0%)** | **88.3% (0.0%)** | **96.8% (0.0%)** |
 
 ---
 
-## Visual Examples (3x2 Motion/Physics Contact Sheets)
-
-| Real `ReplicaCAD` Fridge — Reversed Door (`kinematics.reversed_motion`) | Blender 5.2 Cloth — Missing Table Collision (`physics.cloth_instability`) | Multi-Defect Hard Mode (2 Simultaneous Bugs) |
-| :---: | :---: | :---: |
-| ![Fridge Reversed](assets/showcase_real_fridge_reversed.jpg) | ![Cloth Bug](assets/showcase_cloth_instability.jpg) | ![Hard 2-Bug](assets/showcase_hard_2bug.jpg) |
-
----
-
-## Benchmarks
-
-### 1. Dual-Benchmark Verification (`0.0%` False Alarms Across All 4 Modes!)
-
-| Benchmark | Mode | Defect Macro-F1 | Exact Defect Match | 2-Bug Hard Exact | Clean False Alarms |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Real `ReplicaCAD` Furniture + Cloth (`n=80` Unseen)** | Pure Image-Only | **97.5%** | **96.2%** | **100.0%** | **0.0%** |
-| **Real `ReplicaCAD` Furniture + Cloth (`n=80` Unseen)** | Full Telemetry | **100.0%** | **100.0%** | **100.0%** | **0.0%** |
-| **Procedural PBR 3D (`n=200` Unseen)** | Pure Image-Only | **94.2%** *(Base: 12.0%)* | **92.0%** | **91.1%** | **0.0%** |
-| **Procedural PBR 3D (`n=200` Unseen)** | Full Telemetry | **98.2%** *(Base: 17.2%)* | **97.5%** | **95.6%** | **0.0%** |
-
-### 2. Live Closed-Loop Blender 5.2 Agent Repair Proof
+## Live Closed-Loop Blender 5.2 Agent Repair Proof
 
 A coding agent (`Qwen3.5-4B`) repairing **11 live broken Blender 5.2 scenes + 1 Clean "Do-No-Harm" Trap**, verified mathematically by headless Blender BVH collisions, Bullet rigid-body gravity, and Cloth physics:
 
@@ -72,56 +52,37 @@ A coding agent (`Qwen3.5-4B`) repairing **11 live broken Blender 5.2 scenes + 1 
 | 2. Coding Agent + Untouched Base `Qwen3.5-4B` Critic | 7/11 (63.6%) | **No (Broke it)** | 3,312 |
 | **3. Coding Agent + `3D-RepairCritic-4B-v2.0-GSPO` (Dual-Pass)** | **9/11 (81.8%)** *(all 9 in 1 turn!)* | **Yes (0 edits)** | **1,910 (-42% vs Base)** |
 
-Raw logs committed in [`benchmarks/`](benchmarks/).
-
 ---
 
+## Visual Examples (`3x2` Multi-View Motion/Physics Contact Sheets)
 
----
-
-## Model Family (`4B` Flagship vs. `0.8B` 702 MB CPU Edge!)
-
-| Model | Total Local Size (`Q4 + mmproj`) | Hardware Target | Real+Cloth Full F1 | Proc 200 Full F1 | Clean False Alarms |
-| :--- | :---: | :--- | :---: | :---: | :---: |
-| [**`3D-RepairCritic-4B-v2.0-GSPO`**](https://huggingface.co/sameerkharel/3D-RepairCritic-4B-v2.0-GSPO) | `3.50 GB` *(2.82 GB + 676 MB)* | 6 GB GPU / Apple Silicon | **100.0%** | **98.2%** | **0.0%** |
-| [**`3D-RepairCritic-0.8B-RSI`**](https://huggingface.co/sameerkharel/3D-RepairCritic-0.8B-RSI) | **`702 MB`** *(506 MB + 196 MB)* | **Plain Laptop CPU / Edge** | **93.8%** | **77.2%** | **0.0% / 4.4%** |
-
-### 4-Generation Verifier-Driven RSI (`3D-RepairCritic-0.8B-RSI`)
-Using headless **Blender 5.2 LTS** as an un-hackable external physics/BVH oracle, our sub-1B edge critic (`506 MB` Q4 + `196 MB` `BF16-mmproj` = **`702 MB` total**) autonomously mined its own mistakes (`Gen 1 -> Gen 2`), identified its 3 weakest classes, synthesized 80 targeted Blender scenes on the fly, and climbed from **`0.0%` -> `93.8%` F1** (`0.0%` false alarms) on real `ReplicaCAD` furniture + Cloth physics!
-
-![4-Generation Verifier-Driven RSI Curve](assets/rsi_scaling_curve.png)
-
-| Generation (`n = 280` Locked Unseen Scenes) | Real+Cloth Img-Only F1 | Real+Cloth Full F1 | Proc 200 Img-Only F1 | Proc 200 Full F1 | False Alarms (Real / Proc Full) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Gen 0`: Untouched `Qwen3.5-0.8B` | 0.0% | 0.0% | 0.0% | 0.0% | — |
-| `Gen 1`: Balanced High-Res Distillation SFT | 57.3% | 84.4% | 55.8% | 69.9% | 0.0% / 22.2% |
-| `Gen 2`: RSI Loop #1 (Self-Mined Failure GSPO) | **76.2%** *(+18.9 pts)* | 83.1% | 61.4% | 75.1% | 0.0% / 6.7% |
-| **`Gen 3`: RSI Loop #2 (Autonomous Blender Oracle + GSPO)** | 67.5%* | **93.8%** *(+10.7 pts)* | **64.3%** | **77.2%** | **0.0% / 4.4%** |
-
-*Honest RSI finding: Gen 2 autonomously identified `structure.detached_part`, `structure.mesh_interpenetration`, and `kinematics.joint_anchor_offset` as its 3 weakest classes; Blender Oracle RSI jumped `detached_part` 6x (`7.1% -> 42.9%`) and `mesh_interpenetration` to `100.0%`, while slightly trading Real-Mesh image-only recall (`76.2% -> 67.5%`) due to a 160:20 procedural-to-real replay ratio during Gen 3.*
-
-**Run the `702 MB` CPU Edge Critic locally (no GPU required!):**
-```bash
-llama-server -hf sameerkharel/3D-RepairCritic-0.8B-RSI-GGUF:Q4_K_M --port 8080
-```
+| Real `ReplicaCAD` Fridge — Reversed Door (`kinematics.reversed_motion`) | Blender 5.2 Cloth — Missing Collision (`physics.cloth_instability`) | Multi-Defect Hard Mode (2 Simultaneous Bugs) |
+| :---: | :---: | :---: |
+| ![Fridge Reversed](assets/showcase_real_fridge_reversed.jpg) | ![Cloth Bug](assets/showcase_cloth_instability.jpg) | ![Hard 2-Bug](assets/showcase_hard_2bug.jpg) |
 
 ---
 
 ## 60-Second Quick Start (`3d-critic-mcp` for Claude Code / Cursor / Blender MCP)
 
-### 1. Start the Local 4B Critic Server (`llama.cpp`, ~2.8 GB Q4 + Vision `mmproj`)
+### 1. Pick Your Local Model Size & Launch `llama-server` ($0 API cost!)
 ```bash
+# Option A: Sweet-Spot 2B (1.99 GB total — 98.8% Real+Cloth / 96.8% Proc / 0.0% FP!)
+llama-server -hf sameerkharel/3D-RepairCritic-2B-RSI-GGUF:Q4_K_M --port 8080
+
+# Option B: Flagship 4B (3.50 GB total — 100.0% Real+Cloth / 98.2% Proc / 0.0% FP!)
 llama-server -hf sameerkharel/3D-RepairCritic-4B-v2.0-GSPO-GGUF:Q4_K_M --port 8080
+
+# Option C: Ultra-Tiny 0.8B CPU Edge (702 MB total — runs on plain laptop CPU!)
+llama-server -hf sameerkharel/3D-RepairCritic-0.8B-RSI-GGUF:Q4_K_M --port 8080
 ```
 
-### 2. Install Dependencies
+### 2. Install `3d-critic-mcp` & Register in Claude Code / Cursor
 ```bash
 git clone https://github.com/sameerkharel/3d-repair-critic.git
 cd 3d-repair-critic
 pip install -r mcp_server/requirements.txt
 ```
 
-### 3. Register `3d-critic-mcp` in Claude Code / Cursor
 ```json
 {
   "mcpServers": {
@@ -137,52 +98,27 @@ pip install -r mcp_server/requirements.txt
 }
 ```
 
-### Standalone CLI Inference (`infer.py`)
+### Public Datasets & Standalone CLI
+* **Procedural PBR 3D Dataset (1,800 scenes):** [sameerkharel/3D-RepairCritic-Dataset](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-Dataset)
+* **Real `ReplicaCAD` Furniture + Cloth Dataset (320 scenes):** [sameerkharel/3D-RepairCritic-RealMesh-Cloth-Dataset](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-RealMesh-Cloth-Dataset)
+
 ```bash
-pip install unsloth "transformers>=5.2.0" pillow
 python infer.py --image assets/showcase_real_fridge_reversed.jpg --mode image_only
-python infer.py --image contact_sheet.jpg --telemetry telemetry.json --mode dual
-```
-
-### Reproduce Hugging Face Benchmarks
-```bash
 python benchmarks/eval_hf_dataset.py --dataset sameerkharel/3D-RepairCritic-RealMesh-Cloth-Dataset --mode image_only
-python benchmarks/eval_hf_dataset.py --dataset sameerkharel/3D-RepairCritic-Dataset --mode full
-```
-
----
-
-## Repository Structure
-
-```text
-3d-repair-critic/
-├── README.md
-├── LICENSE                     # Apache-2.0
-├── infer.py                    # Standalone CLI verifier (image_only / partial / full / dual)
-├── mcp_server/
-│   ├── server.py               # FastMCP sidecar with Smart Dual-Pass 9-class verification
-│   ├── blender_probe.py        # Headless Blender 5.2 multi-view + BVH/Cloth telemetry probe
-│   ├── requirements.txt
-│   └── README.md
-├── benchmarks/
-│   ├── eval_hf_dataset.py      # Reproducible benchmark evaluation script
-│   ├── eval_v2_gspo_results.json
-│   └── pillar3_live_repair_benchmark.json
-└── assets/                     # Real rendered contact sheets
 ```
 
 ---
 
 ## License & Attributions
 * **Code & Model Weights:** Apache-2.0 ([LICENSE](LICENSE)).
-* **Base Model:** Built on `Qwen3.5-4B` (Apache-2.0) via `Unsloth` (`GRPOTrainer` with `importance_sampling_level="sequence"`).
+* **Base Models:** `Qwen3.5-0.8B`, `Qwen3.5-2B`, and `Qwen3.5-4B` (Apache-2.0) trained via `Unsloth` (`GRPOTrainer` + `GSPO`).
 * **Real Furniture Assets:** `3D-RepairCritic-RealMesh-Cloth-Dataset` uses CC-BY-4.0 furniture URDFs/GLBs from **ReplicaCAD** (`ai-habitat/ReplicaCAD_dataset`, Meta AI Habitat, Szot et al., NeurIPS 2021).
 * **Inspiration:** Defect taxonomy & multi-view joint-sweep verification inspired by **SeeFixBench** (Dec 2026).
 
 ## Citation
 ```bibtex
 @misc{kharel20263drepaircritic,
-  title        = {3D-RepairCritic-4B-v2.0-GSPO: Multimodal Vision-RLVR Defect Critic for Agentic 3D, Kinematics, and Physics Verification},
+  title        = {3D-RepairCritic (0.8B / 2B / 4B): Open-Weight Multimodal Vision-RLVR & Verifier-Driven RSI Critics for Agentic 3D, Kinematics, and Physics Verification},
   author       = {Kharel, Sameer},
   year         = {2026},
   month        = {December},

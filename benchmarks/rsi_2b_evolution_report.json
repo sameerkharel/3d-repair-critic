@@ -1,0 +1,414 @@
+{
+  "Gen0_Base_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 26.2,
+      "exact_pct": 26.2,
+      "clean_fp_pct": 21.4,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 0.0,
+        "kinematics.reversed_motion": 0.0,
+        "physics.cloth_instability": 0.0,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 0.0,
+        "structure.part_rotation": 0.0
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 6.2,
+      "exact_pct": 6.2,
+      "clean_fp_pct": 28.6,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 0.0,
+        "kinematics.reversed_motion": 0.0,
+        "physics.cloth_instability": 0.0,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 0.0,
+        "structure.part_rotation": 0.0
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 19.4,
+      "exact_pct": 18.5,
+      "clean_fp_pct": 20.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 0.0,
+        "kinematics.joint_axis_error": 0.0,
+        "kinematics.reversed_motion": 0.0,
+        "physics.instability_topple": 0.0,
+        "structure.detached_part": 28.6,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 0.0,
+        "structure.part_rotation": 3.6
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 24.3,
+      "exact_pct": 22.0,
+      "clean_fp_pct": 37.8,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 0.0,
+        "kinematics.joint_axis_error": 73.7,
+        "kinematics.reversed_motion": 0.0,
+        "physics.instability_topple": 0.0,
+        "structure.detached_part": 42.9,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 4.0,
+        "structure.part_rotation": 0.0
+      }
+    }
+  },
+  "Gen1_SFT_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 38.8,
+      "exact_pct": 38.8,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 0.0,
+        "kinematics.reversed_motion": 0.0,
+        "physics.cloth_instability": 0.0,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 0.0,
+        "structure.part_rotation": 25.0
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 88.3,
+      "exact_pct": 85.0,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 0.0
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 42.2,
+      "exact_pct": 37.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 0.0,
+        "kinematics.joint_axis_error": 5.3,
+        "kinematics.reversed_motion": 0.0,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 3.6,
+        "structure.floating_object": 0.0,
+        "structure.mesh_interpenetration": 4.0,
+        "structure.part_rotation": 75.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 83.7,
+      "exact_pct": 77.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 86.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.instability_topple": 87.0,
+        "structure.detached_part": 0.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 50.0
+      }
+    }
+  },
+  "Gen2_RSI1_GSPO_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 49.2,
+      "exact_pct": 45.0,
+      "clean_fp_pct": 100.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 75.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 83.3,
+        "structure.mesh_interpenetration": 37.5,
+        "structure.part_rotation": 66.7
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 98.3,
+      "exact_pct": 95.0,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 66.7
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 63.5,
+      "exact_pct": 53.0,
+      "clean_fp_pct": 100.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 93.3,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 65.5,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 10.7,
+        "structure.floating_object": 78.8,
+        "structure.mesh_interpenetration": 80.0,
+        "structure.part_rotation": 100.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 89.8,
+      "exact_pct": 83.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 100.0,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 79.3,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 28.6,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 75.0
+      }
+    }
+  },
+  "Gen3_RSI2_OracleGSPO_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 50.0,
+      "exact_pct": 45.0,
+      "clean_fp_pct": 100.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 50.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 75.0,
+        "structure.mesh_interpenetration": 62.5,
+        "structure.part_rotation": 75.0
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 95.8,
+      "exact_pct": 92.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 75.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 58.3
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 64.0,
+      "exact_pct": 51.0,
+      "clean_fp_pct": 100.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 46.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 55.2,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 32.1,
+        "structure.floating_object": 81.8,
+        "structure.mesh_interpenetration": 72.0,
+        "structure.part_rotation": 100.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 90.3,
+      "exact_pct": 83.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 80.0,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.instability_topple": 87.0,
+        "structure.detached_part": 28.6,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 75.0
+      }
+    }
+  },
+  "auto_targeted_weak_classes": [
+    "structure.detached_part",
+    "kinematics.reversed_motion",
+    "structure.floating_object"
+  ],
+  "Gen4A_ReAnchor_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 42.9,
+      "exact_pct": 41.2,
+      "clean_fp_pct": 60.7,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 0.0,
+        "physics.cloth_instability": 37.5,
+        "structure.floating_object": 41.7,
+        "structure.mesh_interpenetration": 50.0,
+        "structure.part_rotation": 66.7
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 87.1,
+      "exact_pct": 83.8,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 75.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 0.0
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 69.8,
+      "exact_pct": 58.5,
+      "clean_fp_pct": 28.9,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 26.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 44.8,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 21.4,
+        "structure.floating_object": 60.6,
+        "structure.mesh_interpenetration": 52.0,
+        "structure.part_rotation": 100.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 84.5,
+      "exact_pct": 78.0,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 66.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.instability_topple": 82.6,
+        "structure.detached_part": 0.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 71.4
+      }
+    }
+  },
+  "Gen4B_BalancedGSPO_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 68.8,
+      "exact_pct": 66.2,
+      "clean_fp_pct": 21.4,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 56.2,
+        "physics.cloth_instability": 87.5,
+        "structure.floating_object": 66.7,
+        "structure.mesh_interpenetration": 12.5,
+        "structure.part_rotation": 66.7
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 92.1,
+      "exact_pct": 88.8,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 25.0
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 79.0,
+      "exact_pct": 68.0,
+      "clean_fp_pct": 4.4,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 53.3,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 82.8,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 28.6,
+        "structure.floating_object": 78.8,
+        "structure.mesh_interpenetration": 24.0,
+        "structure.part_rotation": 100.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 87.1,
+      "exact_pct": 80.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 86.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.instability_topple": 87.0,
+        "structure.detached_part": 3.6,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 75.0
+      }
+    }
+  },
+  "Gen4_Final_2B": {
+    "real_cloth_80_image_only": {
+      "f1_pct": 68.8,
+      "exact_pct": 66.2,
+      "clean_fp_pct": 21.4,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 56.2,
+        "physics.cloth_instability": 87.5,
+        "structure.floating_object": 66.7,
+        "structure.mesh_interpenetration": 12.5,
+        "structure.part_rotation": 66.7
+      }
+    },
+    "real_cloth_80_full": {
+      "f1_pct": 92.1,
+      "exact_pct": 88.8,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.cloth_instability": 100.0,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 25.0
+      }
+    },
+    "proc_200_image_only": {
+      "f1_pct": 79.0,
+      "exact_pct": 68.0,
+      "clean_fp_pct": 4.4,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 53.3,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 82.8,
+        "physics.instability_topple": 100.0,
+        "structure.detached_part": 28.6,
+        "structure.floating_object": 78.8,
+        "structure.mesh_interpenetration": 24.0,
+        "structure.part_rotation": 100.0
+      }
+    },
+    "proc_200_full": {
+      "f1_pct": 87.1,
+      "exact_pct": 80.5,
+      "clean_fp_pct": 0.0,
+      "per_class_recall": {
+        "kinematics.joint_anchor_offset": 86.7,
+        "kinematics.joint_axis_error": 100.0,
+        "kinematics.reversed_motion": 100.0,
+        "physics.instability_topple": 87.0,
+        "structure.detached_part": 3.6,
+        "structure.floating_object": 100.0,
+        "structure.mesh_interpenetration": 100.0,
+        "structure.part_rotation": 75.0
+      }
+    }
+  },
+  "winning_gen4_stage": "Gen4B_BalancedGSPO_2B"
+}
