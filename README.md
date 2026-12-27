@@ -62,6 +62,21 @@ A coding agent (`Qwen3.5-4B`) repairing **11 live broken Blender 5.2 scenes + 1 
 
 ---
 
+
+---
+
+## v3.0 Frontier Expansion (Rigged Characters, Shaders, Active Macro Zoom & Co-Evolved Generator!)
+
+* **[`3D-RepairCritic-2B-v3.0-Active`](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-v3.0-Active):** Expands to **14 defect classes** (`rigging.inverted_joint_bend`, `rigging.foot_penetration`, `rigging.detached_limb`, `rendering.inverted_normals`, `rendering.z_fighting` + 5x macro `zoom_in`), scoring **`100.0%` Full Telemetry F1 (`0.0%` false alarms)** across 100 unseen Omni-3D scenes!
+* **[`3D-SceneCoder-2B-Blender52`](https://huggingface.co/sameerkharel/3D-SceneCoder-2B-Blender52):** Co-evolved Blender 5.2 Python generator jumping 1-shot execution **`41.7% -> 100.0%`**, 1-shot physically valid creation **`0.0% -> 58.3%`** (`100%` on unseen Rigid-Body, Cloth & Rigged Walking Characters!), with **`-53.3%` fewer tokens**!
+* **[`3D-RepairCritic-Omni3D-Active-Dataset`](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-Omni3D-Active-Dataset):** 400 verified scenes (`2,520` scenes total across all 3 datasets!).
+
+| Rigged Character — Inverted Knee | Cluttered Room — Inside-Out Normals | 5x Active `zoom_in` Macro Crop |
+| :---: | :---: | :---: |
+| ![Inverted Knee](assets/v3_rigged_inverted_knee.jpg) | ![Inverted Normals](assets/v3_room_inverted_normals.jpg) | ![Macro Handle](assets/v3_macro_handle_zoom.jpg) |
+
+---
+
 ## 60-Second Quick Start (`3d-critic-mcp` for Claude Code / Cursor / Blender MCP)
 
 ### 1. Pick Your Local Model Size & Launch `llama-server` ($0 API cost!)
