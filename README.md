@@ -1,10 +1,10 @@
 # 3D-RepairCritic (`0.8B` / `2B` / `4B` — Vision-RLVR + Verifier-Driven RSI)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HF Collection](https://img.shields.io/badge/HuggingFace-0.8B_%7C_2B_%7C_4B_Family-yellow)](https://huggingface.co/sameerkharel)
-[![Edge GGUF](https://img.shields.io/badge/Edge_GGUF-702MB_to_3.5GB-green)](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI-GGUF)
-[![Blender 5.2 LTS](https://img.shields.io/badge/Blender-5.2_LTS-orange)](https://www.blender.org/)
-[![MCP Server](https://img.shields.io/badge/MCP-3d--critic--mcp-purple)](mcp_server/README.md)
+[![HF Collection](https://img.shields.io/badge/HuggingFace-0.8B_2B_4B_Family-eab308.svg)](https://huggingface.co/sameerkharel)
+[![Edge GGUF](https://img.shields.io/badge/Edge_GGUF-702MB_to_3.5GB-2ea44f.svg)](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI-GGUF)
+[![Blender 5.2 LTS](https://img.shields.io/badge/Blender-5.2_LTS-f97316.svg)](https://www.blender.org/)
+[![MCP Server](https://img.shields.io/badge/MCP-3d--critic--mcp-7c3aed.svg)](mcp_server/README.md)
 
 **A complete 3-size (`0.8B` / `2B` / `4B`) open-weight multimodal Vision-RLVR (`GSPO` + Verifier-Driven `RSI`) critic family that catches 3D structural, kinematic, rigid-body, and cloth-physics bugs in agentic Blender & CAD loops—achieving up to `97.5%` Pure Image-Only F1, `100.0%` Full-Telemetry F1, `81.8%` 1-turn live Blender 5.2 repair, and `0.0%` clean-scene false alarms.**
 
