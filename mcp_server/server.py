@@ -66,7 +66,9 @@ def call_local_critic(jpeg_bytes: bytes, prompt_text: str) -> str:
     payload = {
         "model": "3d-repair-critic-v2",
         "temperature": 0.0,
-        "max_tokens": 360,
+        "repeat_penalty": 1.0,
+        "max_tokens": 640,
+        "chat_template_kwargs": {"enable_thinking": False},
         "messages": [{
             "role": "user",
             "content": [
@@ -110,7 +112,7 @@ def verify_blender_scene(blend_path: str, mode: str = "dual", sim_frames: int = 
             "--python", PROBE_SCRIPT, "--",
             "--out", tmp, "--sim-frames", str(sim_frames),
         ]
-        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL, capture_output=True, text=True)
         sheet_bytes = stitch_contact_sheet(tmp)
         with open(os.path.join(tmp, "telemetry.json")) as f:
             telemetry = json.load(f)

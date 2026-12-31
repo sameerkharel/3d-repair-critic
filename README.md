@@ -5,6 +5,7 @@
 [![Edge GGUF: 702MB to 3.5GB](assets/badges/gguf.svg)](https://huggingface.co/sameerkharel/3D-RepairCritic-2B-RSI-GGUF)
 [![Blender: 5.2 LTS](assets/badges/blender.svg)](https://www.blender.org/)
 [![MCP: 3d-critic-mcp](assets/badges/mcp.svg)](mcp_server/README.md)
+[![v4.0 OmniMotion: 98.0% CPU F1](assets/badges/v4_omnimotion.svg)](https://huggingface.co/sameerkharel/3D-RepairCritic-3B-v4.0-OmniMotion-GGUF)
 
 **A complete 3-size (`0.8B` / `2B` / `4B`) open-weight multimodal Vision-RLVR (`GSPO` + Verifier-Driven `RSI`) critic family that catches 3D structural, kinematic, rigid-body, and cloth-physics bugs in agentic Blender & CAD loops—achieving up to `97.5%` Pure Image-Only F1, `100.0%` Full-Telemetry F1, `81.8%` 1-turn live Blender 5.2 repair, and `0.0%` clean-scene false alarms.**
 
@@ -62,6 +63,15 @@ A coding agent (`Qwen3.5-4B`) repairing **11 live broken Blender 5.2 scenes + 1 
 
 ---
 
+
+---
+
+## v4.0 OmniMotion Upgrade (Dense DAG Clutter + 4 Rigged Character Classes + `tilt_deg` Probe!)
+
+* **[`3D-RepairCritic-3B-v4.0-OmniMotion-GGUF`](https://huggingface.co/sameerkharel/3D-RepairCritic-3B-v4.0-OmniMotion-GGUF)** (`3.1 GB` `Q4_K_M + F16-mmproj`, **pure CPU `-ngl 0`, `0.0 GB VRAM`**): Trained on [`sameerkharel/3D-RepairCritic-OmniMotion-v4-Dataset`](https://huggingface.co/datasets/sameerkharel/3D-RepairCritic-OmniMotion-v4-Dataset) (`1,000` train + `40` locked test across dense 6–11 prop DAG clutter, cloth, and 4 rigged character animation defect classes: `character.foot_hover_or_slide`, `character.wall_or_prop_clipping`, `character.hand_contact_miss`, `character.joint_pop_or_rom_break`).
+* **Pure-CPU Gate-2 Results (`n = 40`):** **`98.0%` Macro-F1** (vs. `49.1%` `2B-RSI`), **`95.0%` exact defect-set match (`38/40`)**, **`0.0%` clean false alarms (`0/20`)**, and **`100.0%` (`18/18`) recall across all 4 rigged character classes** (`87.5%` Macro-F1 / `0.0%` clean FP on held-out `RealMesh+Cloth`).
+* **Upgraded `mcp_server/blender_probe.py`:** Now emits parent-relative Support-Graph DAG `gap_above_surface_m`, `actor_telemetry`, and rigid-prop `tilt_deg` (`>= 8.0°`, zero noise on clean upright props).
+* **Unified 4-Tool Agentic Stack:** Integrated into **[`ZeroLoop-3D-MCP v1.0`](https://github.com/sameerkharel/zeroloop-3d-mcp)** alongside [`WorldDirector-3B-v2-GSPO`](https://huggingface.co/sameerkharel/WorldDirector-3B-v2-GSPO-GGUF) (`-92.4%` Frontier BPE tokens across 12 live Blender 5.2 tasks).
 
 ---
 
